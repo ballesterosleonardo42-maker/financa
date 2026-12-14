@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html.dark {
+  color-scheme: dark;
+  background: #0b1110;
+}
+
+.dark body,
+.dark #root {
+  min-height: 100vh;
+  background-color: #0b1110;
+  color: #e5e7eb;
+}
+
+/* Central overrides keep existing Tailwind components legible without duplicating theme logic. */
+.dark [class*="bg-white"] { background-color: #151d1b !important; }
+.dark [class*="bg-neutral-50"] { background-color: #111917 !important; }
+.dark [class*="bg-neutral-100"] { background-color: #202a27 !important; }
+.dark [class*="bg-neutral-200"] { background-color: #293532 !important; }
+.dark [class*="text-neutral-900"] { color: #f3f6f5 !important; }
+.dark [class*="text-neutral-800"] { color: #e5ece9 !important; }
+.dark [class*="text-neutral-700"] { color: #d4ded9 !important; }
+.dark [class*="text-neutral-600"] { color: #bdcac4 !important; }
+.dark [class*="text-neutral-500"] { color: #a3b2ab !important; }
+.dark [class*="text-neutral-400"] { color: #84958d !important; }
+.dark [class*="border-neutral-100"] { border-color: #27332f !important; }
+.dark [class*="border-neutral-200"] { border-color: #34423d !important; }
+.dark [class*="border-neutral-300"] { border-color: #45564f !important; }
+.dark [class*="border-neutral-900"] { border-color: #a3b2ab !important; }
+.dark [class*="ring-neutral-900"] { --tw-ring-color: #a3b2ab !important; }
+.dark [class*="divide-neutral-100"] > :not([hidden]) ~ :not([hidden]) { border-color: #27332f !important; }
+
+.dark [class*="bg-emerald-50"] { background-color: #123b30 !important; }
+.dark [class*="text-emerald-600"] { color: #34d399 !important; }
+.dark [class*="text-emerald-700"] { color: #6ee7b7 !important; }
+.dark [class*="text-emerald-800"] { color: #a7f3d0 !important; }
+.dark [class*="text-emerald-900"], .dark [class*="text-emerald-950"] { color: #d1fae5 !important; }
+.dark [class*="border-emerald-100"] { border-color: #1d5947 !important; }
+.dark [class*="border-emerald-500"] { border-color: #10b981 !important; }
+.dark [class*="bg-rose-50"] { background-color: #3a2026 !important; }
+.dark [class*="text-rose-700"], .dark [class*="text-rose-800"] { color: #fda4af !important; }
+.dark [class*="text-rose-600"] { color: #fb7185 !important; }
+.dark [class*="bg-red-50"] { background-color: #3b2022 !important; }
+.dark [class*="text-red-700"], .dark [class*="text-red-600"] { color: #fca5a5 !important; }
+.dark [class*="bg-amber-50"] { background-color: #3b3017 !important; }
+.dark [class*="text-amber-800"] { color: #fcd34d !important; }
+.dark [class*="text-amber-700"], .dark [class*="text-amber-900"] { color: #fcd34d !important; }
+.dark [class*="bg-indigo-50"] { background-color: #282444 !important; }
+.dark [class*="bg-sky-50"] { background-color: #132d3b !important; }
+.dark [class*="text-sky-700"] { color: #7dd3fc !important; }
+.dark [class*="bg-violet-50"] { background-color: #302344 !important; }
+.dark [class*="text-violet-700"] { color: #c4b5fd !important; }
+
+.dark input,
+.dark select,
+.dark textarea {
+  color-scheme: dark;
+  background-color: #111917;
+  color: #f3f6f5;
+  border-color: #45564f;
+}
+.dark input::placeholder,
+.dark textarea::placeholder { color: #84958d; }
+.dark option { background-color: #151d1b; color: #f3f6f5; }
+.dark [class*="hover:bg-neutral-50"]:hover { background-color: #202a27 !important; }
+.dark [class*="hover:bg-neutral-100"]:hover { background-color: #293532 !important; }
+.dark [class*="hover:bg-emerald-50"]:hover { background-color: #123b30 !important; }
+.dark [class*="shadow"] { --tw-shadow-color: rgb(0 0 0 / 0.4); }
