@@ -273,8 +273,8 @@ export async function listCardPurchases(cardId?: string): Promise<CardPurchase[]
   const userId = await currentUserId();
   const [purchaseResult, categories] = await Promise.all([
     (cardId
-      ? supabase.from('installment_purchases').select('id,user_id,credit_card_id,transaction_id,description,purchase_date,total_amount,installments_count,notes,transaction:transactions(id,category_id,invoice_id)').eq('user_id', userId).eq('credit_card_id', cardId)
-      : supabase.from('installment_purchases').select('id,user_id,credit_card_id,transaction_id,description,purchase_date,total_amount,installments_count,notes,transaction:transactions(id,category_id,invoice_id)').eq('user_id', userId)
+      ? supabase.from('installment_purchases').select('id,user_id,credit_card_id,transaction_id,description,purchase_date,total_amount,installments_count,notes,transaction:transactions(id,category_id,invoice_id,status)').eq('user_id', userId).eq('credit_card_id', cardId)
+      : supabase.from('installment_purchases').select('id,user_id,credit_card_id,transaction_id,description,purchase_date,total_amount,installments_count,notes,transaction:transactions(id,category_id,invoice_id,status)').eq('user_id', userId)
     ).order('purchase_date', { ascending: false }),
     listCategories(),
   ]);
@@ -300,6 +300,7 @@ export async function listCardPurchases(cardId?: string): Promise<CardPurchase[]
       id: purchase.id,
       cardId: purchase.credit_card_id,
       transactionId: purchase.transaction_id,
+      status: String(transaction?.status ?? ''),
       description: purchase.description,
       purchaseDate: purchase.purchase_date,
       totalAmount: Number(purchase.total_amount),
@@ -311,6 +312,37 @@ export async function listCardPurchases(cardId?: string): Promise<CardPurchase[]
       installments: installmentsByPurchase.get(purchase.id) ?? [],
     };
   });
+}
+
+async function mutateCreditCardPurchase(purchaseId: string, permanentlyDelete: boolean): Promise<void> {
+  const { data, error } = await supabase.rpc('cancel_or_delete_credit_card_purchase_v1', {
+    p_purchase_id: purchaseId,
+    p_permanently_delete: permanentlyDelete,
+  });
+  if (error) {
+    if (error.code === 'PGRST202' || error.message.toLowerCase().includes('could not find the function')) {
+      throw new Error('A operação atômica de compras ainda não foi instalada no Supabase. Nenhuma alteração foi feita; aplique a migration SQL revisada e tente novamente.');
+    }
+    throw new Error(friendlyDbError(error));
+  }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    throw new Error('O Supabase não confirmou a operação. Atualize o histórico antes de tentar novamente.');
+  }
+  const receipt = data as Record<string, unknown>;
+  const confirmed = receipt.purchase_id === purchaseId && (permanentlyDelete
+    ? receipt.deleted === true
+    : typeof receipt.cancelled_installments === 'number' || receipt.replayed === true);
+  if (!confirmed) {
+    throw new Error('A resposta do Supabase veio incompleta. Atualize o histórico antes de repetir a operação.');
+  }
+}
+
+export async function cancelCreditCardPurchase(purchaseId: string): Promise<void> {
+  await mutateCreditCardPurchase(purchaseId, false);
+}
+
+export async function permanentlyDeleteCreditCardPurchase(purchaseId: string): Promise<void> {
+  await mutateCreditCardPurchase(purchaseId, true);
 }
 
 export async function listInvoicePayments(invoiceId?: string): Promise<CreditCardInvoicePayment[]> {

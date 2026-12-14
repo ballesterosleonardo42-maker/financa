@@ -86,7 +86,7 @@ export function AuthPage() {
             <Wallet className="h-6 w-6 text-white" />
           </div>
           <div className="text-center">
-            <h1 className="text-xl font-semibold tracking-tight text-neutral-900">Finanças</h1>
+            <h1 className="text-xl font-semibold tracking-tight text-neutral-900">Finance App</h1>
             <p className="text-sm text-neutral-500">Gestão financeira pessoal</p>
           </div>
         </div>
@@ -191,6 +191,17 @@ export function AuthPage() {
               </button>
             )}
           </div>
+        </div>
+
+        <div className="mt-6 flex flex-col items-center text-center">
+          <img
+            src="/composicao-logo.png"
+            alt="Composição, responsável pelo desenvolvimento e propriedade do Finance App"
+            className="h-[4.5rem] w-full max-w-[18rem] object-cover object-center"
+          />
+          <p className="mt-1 text-xs text-neutral-500">
+            Aplicativo desenvolvido e de propriedade da Composição.
+          </p>
         </div>
       </div>
     </div>

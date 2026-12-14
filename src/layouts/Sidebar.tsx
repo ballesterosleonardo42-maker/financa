@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   ArrowDownToLine,
   ArrowLeftRight,
@@ -6,7 +5,6 @@ import {
   Grid2X2,
   LayoutList,
   LogOut,
-  Menu,
   PiggyBank,
   Receipt,
   Settings,
@@ -43,11 +41,12 @@ const BOTTOM_ITEMS: NavItem[] = [{ id: 'configuracoes', label: 'Configurações'
 interface SidebarProps {
   active: ModuleId;
   onNavigate: (id: ModuleId) => void;
+  mobileOpen: boolean;
+  onClose: () => void;
 }
 
-export function Sidebar({ active, onNavigate }: SidebarProps) {
+export function Sidebar({ active, onNavigate, mobileOpen, onClose }: SidebarProps) {
   const { user } = useAuth();
-  const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleSignOut = async () => {
     try {
@@ -65,10 +64,7 @@ export function Sidebar({ active, onNavigate }: SidebarProps) {
         <button
           key={item.id}
           type="button"
-          onClick={() => {
-            onNavigate(item.id);
-            setMobileOpen(false);
-          }}
+          onClick={() => onNavigate(item.id)}
           className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
             isActive
               ? 'bg-emerald-50 font-medium text-emerald-700'
@@ -90,7 +86,7 @@ export function Sidebar({ active, onNavigate }: SidebarProps) {
           <Wallet className="h-5 w-5 text-white" />
         </div>
         <div>
-          <p className="text-base font-semibold text-neutral-900 leading-tight">Finanças</p>
+          <p className="text-base font-semibold text-neutral-900 leading-tight">Finance App</p>
           <p className="text-xs text-neutral-500">Gestão pessoal</p>
         </div>
       </div>
@@ -119,44 +115,35 @@ export function Sidebar({ active, onNavigate }: SidebarProps) {
             <LogOut className="h-[18px] w-[18px]" />
           </button>
         </div>
+        <p className="mt-2 pl-12 text-[10px] leading-4 text-neutral-400">
+          Desenvolvido por © Composição 2026
+        </p>
       </div>
     </div>
   );
 
   return (
     <>
-      {/* Desktop */}
       <aside className="hidden lg:block w-64 shrink-0 h-screen sticky top-0">{content}</aside>
 
-      {/* Mobile top bar */}
-      <header className="lg:hidden sticky top-0 z-20 flex items-center justify-between border-b border-neutral-200 bg-white px-4 py-3">
-        <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600">
-            <Wallet className="h-4 w-4 text-white" />
-          </div>
-          <span className="text-base font-semibold text-neutral-900">Finanças</span>
-        </div>
-        <button
-          type="button"
-          onClick={() => setMobileOpen(true)}
-          className="rounded-lg p-2 text-neutral-600 hover:bg-neutral-100"
-          aria-label="Abrir menu"
-        >
-          <Menu className="h-5 w-5" />
-        </button>
-      </header>
-
-      {/* Mobile drawer */}
       {mobileOpen ? (
-        <div className="lg:hidden fixed inset-0 z-30">
-          <div
-            className="absolute inset-0 bg-neutral-900/30"
-            onClick={() => setMobileOpen(false)}
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <button
+            type="button"
+            className="absolute inset-0 h-full w-full cursor-default bg-neutral-900/30"
+            onClick={onClose}
+            aria-label="Fechar menu"
           />
-          <div className="absolute left-0 top-0 h-full w-72 shadow-xl">
+          <div
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navegação principal"
+            className="absolute left-0 top-0 h-full w-72 max-w-[calc(100vw-2rem)] shadow-xl"
+          >
             <button
               type="button"
-              onClick={() => setMobileOpen(false)}
+              onClick={onClose}
               className="absolute right-3 top-4 z-10 rounded-lg p-1.5 text-neutral-500 hover:bg-neutral-100"
               aria-label="Fechar menu"
             >

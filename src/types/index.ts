@@ -140,6 +140,7 @@ export interface CardPurchase {
   id: string;
   cardId: string;
   transactionId: string | null;
+  status: string;
   description: string;
   purchaseDate: string;
   totalAmount: number;
